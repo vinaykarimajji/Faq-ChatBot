@@ -1,0 +1,302 @@
+[
+  {
+    "id": 1,
+    "category": "Technology",
+    "question": "What is Cloud Computing?",
+    "answer": "Cloud computing is the delivery of computing services—including servers, storage, databases, networking, software, and analytics—over the internet ('the cloud') to offer faster innovation, flexible resources, and economies of scale."
+  },
+  {
+    "id": 2,
+    "category": "Technology",
+    "question": "What is the difference between AI, Machine Learning, and Deep Learning?",
+    "answer": "Artificial Intelligence (AI) is the broad concept of machines acting smartly. Machine Learning (ML) is a subset of AI where machines learn from data without explicit programming. Deep Learning (DL) is a subset of ML that uses multi-layered artificial neural networks to mimic human learning."
+  },
+  {
+    "id": 3,
+    "category": "Technology",
+    "question": "What is an API and how does it work?",
+    "answer": "An Application Programming Interface (API) is a set of rules that allows different software applications to communicate with each other. It acts as an intermediary, delivering requests to a server and returning the response back to the client."
+  },
+  {
+    "id": 4,
+    "category": "Technology",
+    "question": "What is Cybersecurity and why is it important?",
+    "answer": "Cybersecurity is the practice of protecting systems, networks, programs, and data from digital attacks. It is critical because modern organizations collect and process vast amounts of sensitive data that must be secured against unauthorized access, theft, or damage."
+  },
+  {
+    "id": 5,
+    "category": "Technology",
+    "question": "What is the Internet of Things (IoT)?",
+    "answer": "The Internet of Things (IoT) refers to a network of physical devices (like smart thermostats, wearable fitness trackers, and industrial sensors) embedded with software and sensors that connect and exchange data with other devices over the internet."
+  },
+  {
+    "id": 6,
+    "category": "Technology",
+    "question": "What is Blockchain technology?",
+    "answer": "Blockchain is a decentralized, distributed ledger system that records transactions across a network of computers. This design ensures that records are immutable, transparent, and secure without the need for a central governing authority."
+  },
+  {
+    "id": 7,
+    "category": "Technology",
+    "question": "What is Big Data?",
+    "answer": "Big Data refers to extremely large, complex datasets that cannot be easily processed or analyzed using traditional database systems. It is characterized by the 'Three Vs': high Volume, high Velocity, and high Variety."
+  },
+  {
+    "id": 8,
+    "category": "Technology",
+    "question": "What is Virtual Reality (VR) vs Augmented Reality (AR)?",
+    "answer": "Virtual Reality (VR) fully immerses the user in a simulated, computer-generated environment. Augmented Reality (AR) overlays digital information, such as images or text, onto the physical, real-world environment using devices like smartphones or smart glasses."
+  },
+  {
+    "id": 9,
+    "category": "Technology",
+    "question": "What is Git and Version Control?",
+    "answer": "Git is a distributed version control system that tracks changes in source code during software development. It allows multiple developers to collaborate on a codebase simultaneously, manage branches, merge changes, and revert to previous states if necessary."
+  },
+  {
+    "id": 10,
+    "category": "Technology",
+    "question": "What is the difference between SQL and NoSQL databases?",
+    "answer": "SQL (relational) databases are table-based with strict schemas, ideal for complex queries and transactional consistency (e.g., PostgreSQL, MySQL). NoSQL (non-relational) databases are document, key-value, or graph-based with flexible schemas, ideal for scaling unstructured data (e.g., MongoDB, Redis)."
+  },
+  {
+    "id": 11,
+    "category": "Education",
+    "question": "What is the best way to start learning Computer Science?",
+    "answer": "Start with foundational concepts like computational thinking and basic programming. Languages like Python or JavaScript are highly recommended for beginners. Leverage platforms like freeCodeCamp, Coursera, CS50, and practice coding on platforms like LeetCode or HackerRank."
+  },
+  {
+    "id": 12,
+    "category": "Education",
+    "question": "Is a formal computer science degree necessary to get a software job?",
+    "answer": "No, a formal degree is not strictly required. Many successful software engineers are self-taught or completed coding bootcamps. However, a degree provides structured knowledge in algorithms, system architecture, and theory, which can be advantageous. Practical skills and a strong portfolio are key."
+  },
+  {
+    "id": 13,
+    "category": "Education",
+    "question": "How can I improve my problem-solving skills in coding?",
+    "answer": "Improve problem-solving by practicing coding challenges regularly, breaking down complex problems into smaller, manageable sub-problems, studying standard data structures and algorithms (DSA), and reviewing other developers' solutions to understand alternative approaches."
+  },
+  {
+    "id": 14,
+    "category": "Education",
+    "question": "What are Data Structures and Algorithms (DSA)?",
+    "answer": "Data Structures are methods of organizing and storing data (e.g., arrays, linked lists, hash tables). Algorithms are step-by-step procedures or formulas for solving problems or performing computations (e.g., sorting, searching). Mastering DSA is essential for writing efficient code and passing technical interviews."
+  },
+  {
+    "id": 15,
+    "category": "Education",
+    "question": "What is the difference between computer science and software engineering?",
+    "answer": "Computer Science focuses on the theoretical foundations of computation, algorithms, data structures, and computer architecture. Software Engineering applies these principles to the practical design, development, testing, maintenance, and management of software products."
+  },
+  {
+    "id": 16,
+    "category": "Education",
+    "question": "How do I choose between learning Web Development and Mobile Development?",
+    "answer": "Choose Web Development if you want to build websites and web apps accessible on any device with a browser; it has a lower barrier to entry. Choose Mobile Development (iOS/Android) if you want to build native applications that leverage mobile device hardware (GPS, camera, notifications) and are distributed via app stores."
+  },
+  {
+    "id": 17,
+    "category": "Education",
+    "question": "What are the benefits of open-source contributions for students?",
+    "answer": "Contributing to open source exposes you to real-world codebases, teaches collaborative version control (Git/GitHub), provides feedback from senior maintainers, builds your professional portfolio, and demonstrates your ability to work on team projects to prospective employers."
+  },
+  {
+    "id": 18,
+    "category": "Education",
+    "question": "How do I avoid tutorial hell?",
+    "answer": "Avoid tutorial hell by building your own projects alongside tutorials. Once you learn a concept, try to modify the code or build something unique without following the guide. Use documentation to debug and find answers rather than looking for another walkthrough video."
+  },
+  {
+    "id": 19,
+    "category": "Education",
+    "question": "What is the role of mathematics in computer science?",
+    "answer": "Mathematics is crucial in areas like machine learning (linear algebra, calculus, probability), cryptography (number theory), computer graphics (geometry, matrix transformation), and algorithm analysis (discrete mathematics). For general web/mobile development, basic arithmetic and logical reasoning are sufficient."
+  },
+  {
+    "id": 20,
+    "category": "Education",
+    "question": "How should I structure my study schedule for coding?",
+    "answer": "Structure your schedule with consistent daily practice rather than cramming. Spend 20% of your time reading documentation or watching tutorials, and 80% writing actual code. Focus on project-based learning and set weekly goals, such as building a specific feature or solving 5 DSA questions."
+  },
+  {
+    "id": 21,
+    "category": "Internship",
+    "question": "How do I make my resume stand out for software engineering internships?",
+    "answer": "Make your resume stand out by highlighting personal projects with links to GitHub repositories, describing your impact using action verbs and metrics (e.g., 'Optimized query performance by 40%'), listing technical skills first, and keeping the document to one clean page."
+  },
+  {
+    "id": 22,
+    "category": "Internship",
+    "question": "What should I expect in a software engineering internship interview?",
+    "answer": "Expect a mix of behavioral questions (STAR method to discuss past experiences), a technical coding assessment (solving algorithms or system design problems), and questions about your resume projects. Be prepared to explain your thought process clearly while coding."
+  },
+  {
+    "id": 23,
+    "category": "Internship",
+    "question": "Where can I find software developer internship postings?",
+    "answer": "Find internship postings on LinkedIn, Handshake, Indeed, GitHub repositories dedicated to seasonal internships (e.g., Summer 2026 internships lists), company careers pages, university job boards, and by networking at career fairs or local tech meetups."
+  },
+  {
+    "id": 24,
+    "category": "Internship",
+    "question": "What is a technical portfolio and how do I build one?",
+    "answer": "A portfolio is a website showcasing your best projects, resume, contact details, and blog posts. Build it using HTML/CSS/JS or static site generators. Include detailed descriptions, architecture diagrams, technical challenges faced, and direct links to live demos and GitHub code for each project."
+  },
+  {
+    "id": 25,
+    "category": "Internship",
+    "question": "How can I prepare for a behavioral interview?",
+    "answer": "Prepare by researching the company's culture and values. Draft stories based on your projects or school work highlighting teamwork, resolving conflicts, overcoming technical challenges, and learning new skills. Practice presenting these using the Situation, Task, Action, Result (STAR) framework."
+  },
+  {
+    "id": 26,
+    "category": "Internship",
+    "question": "Is it better to have many small projects or one large project in my portfolio?",
+    "answer": "It is far better to have one or two large, complex, and fully functional projects rather than many simple, tutorial-based ones (like basic to-do apps). A large project shows you can plan architecture, handle complex state, integrate APIs, write tests, and deploy a real-world application."
+  },
+  {
+    "id": 27,
+    "category": "Internship",
+    "question": "What soft skills are employers looking for in interns?",
+    "answer": "Employers look for strong communication skills, curiosity, adaptability, a willingness to learn, teamwork, and receptiveness to constructive feedback. Technical skills get you the interview, but soft skills and cultural fit often land you the internship."
+  },
+  {
+    "id": 28,
+    "category": "Internship",
+    "question": "Should I apply for internships even if I don't meet 100% of the requirements?",
+    "answer": "Yes, you should apply. Job descriptions are often wish lists. If you meet 60-70% of the requirements and are willing to learn the rest, apply anyway. Highlight your foundational coding skills, quick learning ability, and projects that utilize related technologies."
+  },
+  {
+    "id": 29,
+    "category": "Internship",
+    "question": "How can I convert a software internship into a full-time offer?",
+    "answer": "Ask clarifying questions, take notes, communicate progress proactively, seek feedback from your mentor, and deliver quality work. Show enthusiasm, participate in team activities, and deliver a strong final presentation demonstrating the business value of your project."
+  },
+  {
+    "id": 30,
+    "category": "Internship",
+    "question": "What is a referral and how do I get one?",
+    "answer": "A referral is when an employee recommends you for a job within their company. Get referrals by networking authentically on LinkedIn, attending industry events, reaching out to alumni from your school, and showing genuine interest in their work rather than directly asking for a job in your first message."
+  },
+  {
+    "id": 31,
+    "category": "Python",
+    "question": "What is Python and why is it so popular?",
+    "answer": "Python is a high-level, interpreted programming language known for its readability, simplicity, and versatility. It is popular because of its clean syntax, extensive library support, active community, and dominance in fields like data science, machine learning, web development, and automation."
+  },
+  {
+    "id": 32,
+    "category": "Python",
+    "question": "What is the difference between a list and a tuple in Python?",
+    "answer": "Lists are mutable, meaning their elements can be changed, added, or removed (defined with square brackets `[]`). Tuples are immutable, meaning they cannot be modified after creation (defined with parentheses `()`). Tuples are generally faster and safer for write-protected data."
+  },
+  {
+    "id": 33,
+    "category": "Python",
+    "question": "What are Python Decorators?",
+    "answer": "Decorators are a design pattern in Python that allows you to modify or extend the behavior of a function or class without permanently changing its source code. They are represented by the `@decorator_name` syntax and take a function as an argument, wrapping it with custom logic."
+  },
+  {
+    "id": 34,
+    "category": "Python",
+    "question": "What is the difference between `__init__` and `__new__` in Python?",
+    "answer": "`__new__` is the constructor method responsible for creating a new instance of a class, returning the instance object. `__init__` is the initializer method that takes the created instance and initializes its attributes. `__new__` is rarely overridden unless customizing immutable type creation or metaclasses."
+  },
+  {
+    "id": 35,
+    "category": "Python",
+    "question": "What are Generators and how do they save memory?",
+    "answer": "Generators are functions that return an iterator using the `yield` keyword instead of returning a single value. They produce items lazily (one at a time, on-the-fly) rather than loading the entire sequence into memory, making them highly efficient for reading large datasets or files."
+  },
+  {
+    "id": 36,
+    "category": "Python",
+    "question": "How does memory management work in Python?",
+    "answer": "Python manages memory automatically using a private heap space containing all Python objects and data structures. It utilizes reference counting to keep track of objects, and an automatic Garbage Collector to detect and destroy reference cycles and free unused memory."
+  },
+  {
+    "id": 37,
+    "category": "Python",
+    "question": "What is the GIL (Global Interpreter Lock) in Python?",
+    "answer": "The Global Interpreter Lock (GIL) is a mutex lock in the standard CPython implementation that ensures only one thread executes Python bytecode at a time. This prevents race conditions and makes single-threaded execution fast, but limits multi-threaded CPU-bound execution (use multiprocessing instead)."
+  },
+  {
+    "id": 38,
+    "category": "Python",
+    "question": "What is a virtual environment in Python and why use it?",
+    "answer": "A virtual environment (`venv`) is a self-contained directory containing a specific Python installation and a set of packages. It isolates project dependencies, preventing version conflicts between libraries required by different projects on the same machine."
+  },
+  {
+    "id": 39,
+    "category": "Python",
+    "question": "What is the difference between `is` and `==` in Python?",
+    "answer": "`==` checks for equality of values (whether the data stored in the variables is equivalent). `is` checks for identity (whether both variables point to the exact same object in memory, comparing their memory addresses using `id()`)."
+  },
+  {
+    "id": 40,
+    "category": "Python",
+    "question": "What is list comprehension in Python?",
+    "answer": "List comprehension is a concise, readable way to create lists in Python from existing iterables. It replaces verbose for-loops with a single-line syntax: `[expression for item in iterable if condition]`. For example: `[x**2 for x in range(5)]` generates `[0, 1, 4, 9, 16]`."
+  },
+  {
+    "id": 41,
+    "category": "Web Development",
+    "question": "What is the difference between Frontend and Backend development?",
+    "answer": "Frontend development deals with the client side of an application—the user interface, layout, typography, animations, and elements users see and interact with (HTML, CSS, JS). Backend development focuses on the server side, databases, business logic, APIs, and scaling."
+  },
+  {
+    "id": 42,
+    "category": "Web Development",
+    "question": "What is Responsive Web Design?",
+    "answer": "Responsive Web Design is an approach to web design that makes web pages render well on a variety of devices, window sizes, and screen resolutions. It is achieved using fluid grids, flexible images, and CSS Media Queries to adapt the layout based on the viewing environment."
+  },
+  {
+    "id": 43,
+    "category": "Web Development",
+    "question": "What is the difference between REST APIs and GraphQL?",
+    "answer": "REST APIs expose multiple resource-specific endpoints (e.g., `/users`, `/posts`), returning fixed data structures. GraphQL exposes a single endpoint (`/graphql`), allowing clients to request exactly the fields they need, reducing over-fetching and under-fetching of data."
+  },
+  {
+    "id": 44,
+    "category": "Web Development",
+    "question": "What are Promises and Async/Await in JavaScript?",
+    "answer": "Promises are objects representing the eventual completion or failure of an asynchronous operation. Async/Await is a syntactic sugar built on top of Promises, allowing asynchronous code to be written in a synchronous-looking, readable style using `async` functions and `await` expressions."
+  },
+  {
+    "id": 45,
+    "category": "Web Development",
+    "question": "What is DOM Manipulation in JavaScript?",
+    "answer": "DOM (Document Object Model) manipulation is the process of using JavaScript to dynamically edit, add, delete, or modify HTML elements and CSS styles on a web page. Functions like `document.getElementById()`, `querySelector()`, and `addEventListener()` are commonly used."
+  },
+  {
+    "id": 46,
+    "category": "Web Development",
+    "question": "What are HTTP status codes?",
+    "answer": "HTTP status codes are standard responses sent by a web server to indicate the result of a request. Categories include: 1xx (Informational), 2xx (Success, e.g., 200 OK), 3xx (Redirection, e.g., 301 Moved Permanently), 4xx (Client Error, e.g., 404 Not Found), and 5xx (Server Error, e.g., 500 Internal Error)."
+  },
+  {
+    "id": 47,
+    "category": "Web Development",
+    "question": "What is the purpose of CSS Grid and Flexbox?",
+    "answer": "Flexbox is designed for one-dimensional layouts—either a single row or a single column—focusing on alignment, distribution, and sizing. CSS Grid is designed for two-dimensional layouts—handling both rows and columns simultaneously, making complex web structures easier to build."
+  },
+  {
+    "id": 48,
+    "category": "Web Development",
+    "question": "What is CORS (Cross-Origin Resource Sharing)?",
+    "answer": "CORS is a browser security mechanism that restricts web pages from making requests to a different domain than the one that served the page. The target server must return specific headers (e.g., `Access-Control-Allow-Origin`) to explicitly allow cross-origin requests."
+  },
+  {
+    "id": 49,
+    "category": "Web Development",
+    "question": "What are WebSockets and when should I use them?",
+    "answer": "WebSockets provide a persistent, full-duplex, bi-directional communication channel over a single TCP connection between the client and server. Use them for real-time applications requiring low latency, such as chat applications, live dashboards, multiplayer games, and stock tickers."
+  },
+  {
+    "id": 50,
+    "category": "Web Development",
+    "question": "What is the difference between sessionStorage, localStorage, and Cookies?",
+    "answer": "localStorage stores data persistently in the browser with no expiration date. sessionStorage stores data for the duration of the page session (cleared when the tab is closed). Cookies store smaller amounts of data (under 4KB) and are sent automatically with every HTTP request, ideal for session tokens."
+  }
+]

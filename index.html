@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart FAQ Assistant — Aida</title>
+    <meta name="description" content="A modern, glassmorphism-designed FAQ Chatbot using Flask, NLTK NLP, and an interactive analytics dashboard.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- jsPDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="light-theme">
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+    <!-- Main App Shell -->
+    <div class="app-container">
+
+        <!-- ===================== SIDEBAR ===================== -->
+        <aside class="sidebar" id="sidebar" role="complementary" aria-label="Navigation Sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fa-solid fa-robot" aria-hidden="true"></i>
+                    <span>SmartFAQ</span>
+                </div>
+                <button class="close-sidebar-btn" id="closeSidebar" aria-label="Close Sidebar">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <!-- User Profile -->
+            <div class="user-profile-panel">
+                <div class="profile-avatar" aria-hidden="true">
+                    <i class="fa-solid fa-user-astronaut"></i>
+                </div>
+                <div class="profile-info">
+                    <p class="welcome-text">Welcome back,</p>
+                    <div class="username-container">
+                        <span id="userName">Developer</span>
+                        <button id="editNameBtn" title="Edit Name" aria-label="Edit your name">
+                            <i class="fa-solid fa-pen" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ Search -->
+            <div class="search-box" role="search">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <input type="text" id="faqSearchInput" placeholder="Search FAQ database..."
+                       aria-label="Search FAQ database" autocomplete="off">
+                <button id="clearSearchBtn" class="hidden" title="Clear Search" aria-label="Clear search">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <!-- Category Filters -->
+            <div class="sidebar-section">
+                <h3><i class="fa-solid fa-tags" aria-hidden="true"></i> Categories</h3>
+                <nav class="category-list" aria-label="FAQ Categories">
+                    <button class="category-btn active" data-category="all" id="cat-all">
+                        <i class="fa-solid fa-layer-group" aria-hidden="true"></i> All
+                        <span class="cat-count" id="count-all"></span>
+                    </button>
+                    <button class="category-btn" data-category="Technology" id="cat-technology">
+                        <i class="fa-solid fa-microchip" aria-hidden="true"></i> Technology
+                        <span class="cat-count" id="count-technology"></span>
+                    </button>
+                    <button class="category-btn" data-category="Education" id="cat-education">
+                        <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Education
+                        <span class="cat-count" id="count-education"></span>
+                    </button>
+                    <button class="category-btn" data-category="Internship" id="cat-internship">
+                        <i class="fa-solid fa-briefcase" aria-hidden="true"></i> Internship
+                        <span class="cat-count" id="count-internship"></span>
+                    </button>
+                    <button class="category-btn" data-category="Python" id="cat-python">
+                        <i class="fa-brands fa-python" aria-hidden="true"></i> Python
+                        <span class="cat-count" id="count-python"></span>
+                    </button>
+                    <button class="category-btn" data-category="Web Development" id="cat-webdev">
+                        <i class="fa-solid fa-code" aria-hidden="true"></i> Web Dev
+                        <span class="cat-count" id="count-webdev"></span>
+                    </button>
+                </nav>
+            </div>
+
+            <!-- FAQ List -->
+            <div class="sidebar-section flex-grow">
+                <h3><i class="fa-solid fa-list-ul" aria-hidden="true"></i> Quick FAQ List</h3>
+                <div class="faq-list-container" id="faqList" role="list"
+                     aria-label="FAQ quick list">
+                    <div class="faq-loader">
+                        <i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Loading FAQs...
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar Footer -->
+            <div class="sidebar-footer">
+                <button class="footer-action-btn" id="openDashboardBtn" title="Open Admin Dashboard">
+                    <i class="fa-solid fa-chart-line" aria-hidden="true"></i> Dashboard
+                </button>
+                <div class="footer-action-row">
+                    <button class="icon-action-btn" id="themeToggleBtn" title="Toggle Light/Dark Theme"
+                            aria-label="Toggle theme">
+                        <i class="fa-solid fa-moon" aria-hidden="true"></i>
+                    </button>
+                    <button class="icon-action-btn" id="exportCsvBtn" title="Export FAQs as CSV"
+                            aria-label="Export CSV">
+                        <i class="fa-solid fa-file-csv" aria-hidden="true"></i>
+                    </button>
+                    <button class="icon-action-btn" id="exportPdfBtn" title="Download Chat History as PDF"
+                            aria-label="Export chat PDF">
+                        <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+                    </button>
+                    <button class="icon-action-btn danger" id="clearChatBtn" title="Clear Chat History"
+                            aria-label="Clear chat history">
+                        <i class="fa-solid fa-trash-can" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Mobile sidebar backdrop -->
+        <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+        <!-- ===================== CHAT AREA ===================== -->
+        <main class="chat-area" role="main">
+
+            <!-- Chat Header -->
+            <header class="chat-header">
+                <div class="header-left">
+                    <button class="hamburger-menu" id="hamburgerMenu" aria-label="Open navigation menu">
+                        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+                    </button>
+
+                    <!-- Bot Avatar SVG -->
+                    <div class="bot-avatar-container" aria-hidden="true">
+                        <svg class="bot-avatar-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="botGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="var(--accent-primary)" />
+                                    <stop offset="100%" stop-color="var(--accent-secondary)" />
+                                </linearGradient>
+                            </defs>
+                            <line x1="50" y1="25" x2="50" y2="12" stroke="url(#botGrad)" stroke-width="4"/>
+                            <circle class="antenna-bulb" cx="50" cy="10" r="6" fill="url(#botGrad)"/>
+                            <rect class="head-body" x="20" y="25" width="60" height="50" rx="16"
+                                  fill="var(--bg-card)" stroke="url(#botGrad)" stroke-width="3"/>
+                            <rect x="28" y="33" width="44" height="34" rx="8" fill="#12131C"/>
+                            <ellipse class="bot-eye left" cx="40" cy="50" rx="6" ry="6" fill="var(--accent-primary)"/>
+                            <ellipse class="bot-eye right" cx="60" cy="50" rx="6" ry="6" fill="var(--accent-primary)"/>
+                            <path class="bot-mouth" d="M 42 60 Q 50 64 58 60"
+                                  stroke="var(--accent-secondary)" stroke-width="3"
+                                  fill="none" stroke-linecap="round"/>
+                            <path d="M 40 75 L 60 75 L 55 85 L 45 85 Z" fill="url(#botGrad)"/>
+                        </svg>
+                        <span class="status-indicator online" id="botStatusDot"></span>
+                    </div>
+
+                    <div class="bot-meta">
+                        <h1>Aida</h1>
+                        <p class="status-text" id="botStatusText">Online | FAQ Bot</p>
+                    </div>
+                </div>
+
+                <div class="header-right">
+                    <div class="session-stat-badge" title="Messages this session">
+                        <i class="fa-solid fa-message" aria-hidden="true"></i>
+                        <span id="sessionMsgCount">0</span>
+                        <span class="badge-label">msgs</span>
+                    </div>
+                    <button class="icon-header-btn" id="aboutBtn" title="About This Project"
+                            aria-label="About this project">
+                        <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Message Window -->
+            <div class="messages-container" id="messagesContainer"
+                 role="log" aria-label="Chat conversation" aria-live="polite">
+                <!-- Welcome Message -->
+                <div class="message bot-message" role="listitem">
+                    <div class="message-bubble">
+                        <p>Hi there, <strong class="user-greeting-name">Developer</strong>!
+                           I am <strong>Aida</strong>, your Smart FAQ Assistant.</p>
+                        <p>I can help with <strong>Technology, Education, Internships,
+                           Python</strong>, and <strong>Web Development</strong>.
+                           Try a question below or type your own!</p>
+
+                        <div class="welcome-suggestions" aria-label="Suggested questions">
+                            <h4>Suggested Questions:</h4>
+                            <div class="suggestion-chips-grid">
+                                <button class="suggestion-chip">What is Cloud Computing?</button>
+                                <button class="suggestion-chip">How do I make my resume stand out?</button>
+                                <button class="suggestion-chip">What is a Python decorator?</button>
+                                <button class="suggestion-chip">Difference between REST and GraphQL?</button>
+                            </div>
+                        </div>
+                    </div>
+                    <span class="message-time" aria-label="Message time">Just now</span>
+                </div>
+            </div>
+
+            <!-- Chat Footer -->
+            <footer class="chat-footer">
+                <div class="input-panel" id="inputPanel">
+                    <!-- Typing indicator (hidden by default) -->
+                    <div class="typing-indicator hidden" id="typingIndicator" aria-label="Aida is typing">
+                        <span></span><span></span><span></span>
+                    </div>
+
+                    <div class="input-row">
+                        <!-- Voice Input -->
+                        <button class="voice-btn" id="voiceInputBtn"
+                                title="Voice Input (Speech-to-Text)"
+                                aria-label="Start voice input">
+                            <i class="fa-solid fa-microphone" aria-hidden="true"></i>
+                            <div class="voice-pulse hidden" aria-hidden="true"></div>
+                        </button>
+
+                        <!-- Text Input -->
+                        <textarea class="chat-input" id="chatInputField"
+                                  placeholder="Ask Aida something… (Enter to send)"
+                                  rows="1"
+                                  aria-label="Chat input"
+                                  aria-multiline="true"></textarea>
+
+                        <!-- TTS Toggle -->
+                        <button class="tts-toggle-btn active" id="ttsToggleGlobal"
+                                title="Mute / Unmute Bot Voice"
+                                aria-label="Mute bot voice" aria-pressed="true">
+                            <i class="fa-solid fa-volume-high" aria-hidden="true"></i>
+                        </button>
+
+                        <!-- Send -->
+                        <button class="send-btn" id="sendMsgBtn"
+                                title="Send Message" aria-label="Send message">
+                            <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="footer-info">
+                    <span>
+                        <kbd>Enter</kbd> send &nbsp;·&nbsp;
+                        <kbd>Shift</kbd>+<kbd>Enter</kbd> newline &nbsp;·&nbsp;
+                        <kbd>Ctrl</kbd>+<kbd>L</kbd> clear chat &nbsp;·&nbsp;
+                        <kbd>Esc</kbd> close panels
+                    </span>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- ===================== ADMIN DASHBOARD MODAL ===================== -->
+    <div class="modal-overlay" id="dashboardModal" role="dialog"
+         aria-modal="true" aria-labelledby="dashboardTitle">
+        <div class="modal-box dashboard-modal max-width-lg">
+            <div class="modal-header">
+                <h2 id="dashboardTitle">
+                    <i class="fa-solid fa-chart-pie" aria-hidden="true"></i>
+                    Admin Analytics Dashboard
+                </h2>
+                <div class="modal-header-actions">
+                    <button class="icon-action-btn" id="refreshDashboardBtn"
+                            title="Refresh Data" aria-label="Refresh dashboard data">
+                        <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i>
+                    </button>
+                    <button class="close-modal-btn" id="closeDashboardBtn"
+                            aria-label="Close dashboard">
+                        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="modal-content">
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon purple" aria-hidden="true">
+                            <i class="fa-solid fa-database"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-num" id="statTotalFaqs">—</span>
+                            <span class="stat-label">Total FAQs</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon blue" aria-hidden="true">
+                            <i class="fa-solid fa-question"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-num" id="statTotalQueries">—</span>
+                            <span class="stat-label">Total Queries</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon green" aria-hidden="true">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-num" id="statResolvedCount">—</span>
+                            <span class="stat-label">Resolved</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon red" aria-hidden="true">
+                            <i class="fa-solid fa-circle-xmark"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-num" id="statUnresolvedCount">—</span>
+                            <span class="stat-label">Unresolved</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon yellow" aria-hidden="true">
+                            <i class="fa-solid fa-bullseye"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-num" id="statAvgConfidence">—</span>
+                            <span class="stat-label">Avg Confidence</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts -->
+                <div class="charts-container">
+                    <div class="chart-box">
+                        <h3><i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+                            User Activity (Last 7 Days)
+                        </h3>
+                        <canvas id="activityChart" aria-label="Activity chart"></canvas>
+                    </div>
+                    <div class="chart-box">
+                        <h3><i class="fa-solid fa-chart-simple" aria-hidden="true"></i>
+                            Queries by Category
+                        </h3>
+                        <canvas id="categoryChart" aria-label="Category chart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Top FAQs Table -->
+                <div class="dashboard-row">
+                    <div class="dashboard-panel flex-grow">
+                        <h3><i class="fa-solid fa-star" aria-hidden="true"></i>
+                            Top 5 Most Asked FAQs
+                        </h3>
+                        <div class="table-container">
+                            <table class="dashboard-table" role="table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Question</th>
+                                        <th scope="col">Category</th>
+                                        <th scope="col">Frequency</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="topQuestionsTableBody">
+                                    <tr>
+                                        <td colspan="3" class="text-center">
+                                            No queries logged yet.
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== EDIT NAME MODAL ===================== -->
+    <div class="modal-overlay" id="nameModal" role="dialog"
+         aria-modal="true" aria-labelledby="nameModalTitle">
+        <div class="modal-box modal-sm">
+            <div class="modal-header">
+                <h3 id="nameModalTitle">Personalise Assistant</h3>
+                <button class="close-modal-btn" id="closeNameBtn" aria-label="Close">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div class="modal-content">
+                <div class="form-group">
+                    <label for="userNameInput">Your Name:</label>
+                    <input type="text" id="userNameInput" maxlength="20"
+                           placeholder="e.g. Vinay" autocomplete="given-name">
+                </div>
+                <button class="btn btn-primary w-100 mt-3" id="saveNameBtn">
+                    <i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> Save Name
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== ABOUT MODAL ===================== -->
+    <div class="modal-overlay" id="aboutModal" role="dialog"
+         aria-modal="true" aria-labelledby="aboutModalTitle">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="aboutModalTitle">
+                    <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                    Smart FAQ Assistant
+                </h3>
+                <button class="close-modal-btn" id="closeAboutBtn" aria-label="Close">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div class="modal-content">
+                <div class="about-logo">
+                    <i class="fa-solid fa-robot" aria-hidden="true"></i>
+                    <h2>Smart FAQ Assistant</h2>
+                    <span>Version 2.0</span>
+                </div>
+                <p>A portfolio-ready, fully responsive FAQ chatbot combining a
+                   <strong>glassmorphism UI</strong> with a lightweight NLP backend.</p>
+
+                <h4>Key Technologies:</h4>
+                <ul>
+                    <li><strong>Backend:</strong> Python 3.11+, Flask 2.3+</li>
+                    <li><strong>NLP Engine:</strong> NLTK (Tokenization, Stopwords, Lemmatization)</li>
+                    <li><strong>Vectorization:</strong> Scikit-learn TF-IDF Vectorizer</li>
+                    <li><strong>Similarity:</strong> Cosine Similarity Matching</li>
+                    <li><strong>Frontend:</strong> Vanilla CSS, Web Speech &amp; Synthesis APIs, Chart.js</li>
+                </ul>
+
+                <h4>Keyboard Shortcuts:</h4>
+                <ul>
+                    <li><kbd>Enter</kbd> — Send message</li>
+                    <li><kbd>Shift</kbd>+<kbd>Enter</kbd> — New line</li>
+                    <li><kbd>Ctrl</kbd>+<kbd>L</kbd> — Clear chat</li>
+                    <li><kbd>Esc</kbd> — Close modals / sidebar</li>
+                </ul>
+
+                <div class="contact-section">
+                    <h4>Contact Support</h4>
+                    <p><i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                       support@smartfaqbot.com</p>
+                    <p><i class="fa-solid fa-globe" aria-hidden="true"></i>
+                       github.com/developer/faq-chatbot</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== JAVASCRIPT ===================== -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

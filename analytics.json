@@ -1,0 +1,613 @@
+{
+  "total_questions": 76,
+  "queries": [
+    {
+      "timestamp": "2026-07-09T01:17:45.734642",
+      "question": "Sample query about Web Development 12",
+      "success": true,
+      "confidence": 74.90920491340239,
+      "category": "Web Development",
+      "matched_id": 50
+    },
+    {
+      "timestamp": "2026-07-09T03:17:45.734642",
+      "question": "Sample query about Web Development 1",
+      "success": true,
+      "confidence": 84.99845530856872,
+      "category": "Web Development",
+      "matched_id": 45
+    },
+    {
+      "timestamp": "2026-07-09T05:17:45.734642",
+      "question": "Sample query about Web Development 8",
+      "success": true,
+      "confidence": 98.2089420703374,
+      "category": "Web Development",
+      "matched_id": 44
+    },
+    {
+      "timestamp": "2026-07-09T08:17:45.734642",
+      "question": "Sample query about Internship 20",
+      "success": false,
+      "confidence": 6.095571389521934,
+      "category": "Unresolved",
+      "matched_id": null
+    },
+    {
+      "timestamp": "2026-07-09T11:17:45.734642",
+      "question": "Sample query about Python 0",
+      "success": false,
+      "confidence": 18.95243790933305,
+      "category": "Unresolved",
+      "matched_id": null
+    },
+    {
+      "timestamp": "2026-07-09T20:17:45.734642",
+      "question": "Sample query about Technology 19",
+      "success": true,
+      "confidence": 77.89330291451056,
+      "category": "Technology",
+      "matched_id": 9
+    },
+    {
+      "timestamp": "2026-07-10T04:17:45.734642",
+      "question": "Sample query about Education 2",
+      "success": true,
+      "confidence": 97.03674896421171,
+      "category": "Education",
+      "matched_id": 14
+    },
+    {
+      "timestamp": "2026-07-10T08:17:45.734642",
+      "question": "Sample query about Technology 3",
+      "success": true,
+      "confidence": 74.96950617463136,
+      "category": "Technology",
+      "matched_id": 9
+    },
+    {
+      "timestamp": "2026-07-10T22:17:45.734642",
+      "question": "Sample query about Internship 7",
+      "success": true,
+      "confidence": 60.68460813081702,
+      "category": "Internship",
+      "matched_id": 22
+    },
+    {
+      "timestamp": "2026-07-11T00:17:45.734642",
+      "question": "Sample query about Internship 6",
+      "success": false,
+      "confidence": 8.201447183773627,
+      "category": "Unresolved",
+      "matched_id": null
+    },
+    {
+      "timestamp": "2026-07-11T04:17:45.734642",
+      "question": "Sample query about Technology 18",
+      "success": false,
+      "confidence": 5.747725932843548,
+      "category": "Unresolved",
+      "matched_id": null
+    },
+    {
+      "timestamp": "2026-07-11T09:17:45.734642",
+      "question": "Sample query about Python 22",
+      "success": true,
+      "confidence": 79.86119620602196,
+      "category": "Python",
+      "matched_id": 37
+    },
+    {
+      "timestamp": "2026-07-11T11:17:45.734642",
+      "question": "Sample query about Internship 16",
+      "success": true,
+      "confidence": 84.2605801151728,
+      "category": "Internship",
+      "matched_id": 25
+    },
+    {
+      "timestamp": "2026-07-11T18:17:45.734642",
+      "question": "Sample query about Education 21",
+      "success": false,
+      "confidence": 13.751050765915581,
+      "category": "Unresolved",
+      "matched_id": null
+    },
+    {
+      "timestamp": "2026-07-11T20:17:45.734642",
+      "question": "Sample query about Internship 5",
+      "success": true,
+      "confidence": 64.83581107689697,
+      "category": "Internship",
+      "matched_id": 24
+    },
+    {
+      "timestamp": "2026-07-11T20:17:45.734642",
+      "question": "Sample query about Web Development 9",
+      "success": false,
+      "confidence": 8.086050809150258,
+      "category": "Unresolved",
+      "matched_id": null
+    },
+    {
+      "timestamp": "2026-07-11T20:17:45.734642",
+      "question": "Sample query about Education 23",
+      "success": false,
+      "confidence": 7.4185739085631575,
+      "category": "Unresolved",
+      "matched_id": null
+    },
+    {
+      "timestamp": "2026-07-11T23:17:45.734642",
+      "question": "Sample query about Internship 13",
+      "success": false,
+      "confidence": 6.150633487797568,
+      "category": "Unresolved",
+      "matched_id": null
+    },
+    {
+      "timestamp": "2026-07-12T00:17:45.734642",
+      "question": "Sample query about Web Development 10",
+      "success": true,
+      "confidence": 71.55283858800047,
+      "category": "Web Development",
+      "matched_id": 47
+    },
+    {
+      "timestamp": "2026-07-12T01:17:45.734642",
+      "question": "Sample query about Technology 15",
+      "success": false,
+      "confidence": 6.976743183979104,
+      "category": "Unresolved",
+      "matched_id": null
+    },
+    {
+      "timestamp": "2026-07-12T12:17:45.734642",
+      "question": "Sample query about Web Development 14",
+      "success": true,
+      "confidence": 75.52013598266532,
+      "category": "Web Development",
+      "matched_id": 47
+    },
+    {
+      "timestamp": "2026-07-12T19:17:45.734642",
+      "question": "Sample query about Internship 11",
+      "success": true,
+      "confidence": 98.05970704284306,
+      "category": "Internship",
+      "matched_id": 25
+    },
+    {
+      "timestamp": "2026-07-13T08:17:45.734642",
+      "question": "Sample query about Education 4",
+      "success": true,
+      "confidence": 77.30405427175438,
+      "category": "Education",
+      "matched_id": 19
+    },
+    {
+      "timestamp": "2026-07-14T02:17:45.734642",
+      "question": "Sample query about Python 24",
+      "success": true,
+      "confidence": 64.29978680607704,
+      "category": "Python",
+      "matched_id": 39
+    },
+    {
+      "timestamp": "2026-07-14T10:17:45.734642",
+      "question": "Sample query about Web Development 17",
+      "success": false,
+      "confidence": 10.940582771758427,
+      "category": "Unresolved",
+      "matched_id": null
+    },
+    {
+      "timestamp": "2026-07-15T20:34:36.286878",
+      "question": "What is Python and why is it popular?",
+      "success": true,
+      "confidence": 100.0,
+      "category": "Python",
+      "matched_id": 31
+    },
+    {
+      "timestamp": "2026-07-15T20:34:36.330540",
+      "question": "What is the weather today?",
+      "success": false,
+      "confidence": 0.0,
+      "category": "Unresolved",
+      "matched_id": null
+    },
+    {
+      "timestamp": "2026-07-15T20:36:58.166767",
+      "question": "What is Python and why is it popular?",
+      "success": true,
+      "confidence": 100.0,
+      "category": "Python",
+      "matched_id": 31
+    },
+    {
+      "timestamp": "2026-07-15T20:36:58.209450",
+      "question": "What is the weather today?",
+      "success": false,
+      "confidence": 0.0,
+      "category": "Unresolved",
+      "matched_id": null
+    },
+    {
+      "timestamp": "2026-07-18T12:31:22.665863",
+      "question": "what is python",
+      "success": true,
+      "confidence": 70.71,
+      "category": "Python",
+      "matched_id": 39
+    },
+    {
+      "timestamp": "2026-07-18T12:32:49.368237",
+      "question": "what is cloud",
+      "success": true,
+      "confidence": 70.71,
+      "category": "Technology",
+      "matched_id": 1
+    },
+    {
+      "timestamp": "2026-07-18T12:33:11.961571",
+      "question": "What is Cloud Computing?",
+      "success": true,
+      "confidence": 100.0,
+      "category": "Technology",
+      "matched_id": 1
+    },
+    {
+      "timestamp": "2026-07-18T12:33:19.889382",
+      "question": "claude",
+      "success": false,
+      "confidence": 0.0,
+      "category": "Unresolved",
+      "matched_id": null
+    },
+    {
+      "timestamp": "2026-07-18T12:34:02.915461",
+      "question": "Difference between REST and GraphQL?",
+      "success": true,
+      "confidence": 83.94,
+      "category": "Web Development",
+      "matched_id": 43
+    },
+    {
+      "timestamp": "2026-07-18T12:34:05.909314",
+      "question": "How do I make my resume stand out?",
+      "success": true,
+      "confidence": 79.52,
+      "category": "Internship",
+      "matched_id": 21
+    },
+    {
+      "timestamp": "2026-07-18T12:34:21.548184",
+      "question": "What is Cloud Computing?",
+      "success": true,
+      "confidence": 100.0,
+      "category": "Technology",
+      "matched_id": 1
+    },
+    {
+      "timestamp": "2026-07-19T15:29:17.312296",
+      "question": "What is Cloud Computing?",
+      "success": true,
+      "confidence": 100.0,
+      "category": "Technology",
+      "matched_id": 1
+    },
+    {
+      "timestamp": "2026-07-19T15:29:39.029335",
+      "question": "What is the difference between AI, Machine Learning, and Deep Learning?",
+      "success": true,
+      "confidence": 100.0,
+      "category": "Technology",
+      "matched_id": 2
+    },
+    {
+      "timestamp": "2026-07-19T15:30:25.441793",
+      "question": "how should i structure my study schedule for my coding",
+      "success": true,
+      "confidence": 100.0,
+      "category": "Education",
+      "matched_id": 20
+    },
+    {
+      "timestamp": "2026-07-19T15:35:28.669528",
+      "question": "What is Cloud Computing?",
+      "success": true,
+      "confidence": 100.0,
+      "category": "Technology",
+      "matched_id": 1
+    },
+    {
+      "timestamp": "2026-07-19T15:36:55.167975",
+      "question": "what is python",
+      "success": true,
+      "confidence": 70.71,
+      "category": "Python",
+      "matched_id": 39
+    },
+    {
+      "timestamp": "2026-07-19T15:37:02.494805",
+      "question": "What is Cloud Computing?",
+      "success": true,
+      "confidence": 100.0,
+      "category": "Technology",
+      "matched_id": 1
+    },
+    {
+      "timestamp": "2026-07-19T15:37:22.794231",
+      "question": "what is the difference between machine learning and deep learning",
+      "success": true,
+      "confidence": 91.56,
+      "category": "Technology",
+      "matched_id": 2
+    },
+    {
+      "timestamp": "2026-07-19T15:38:18.599957",
+      "question": "What is Cloud Computing?",
+      "success": true,
+      "confidence": 100.0,
+      "category": "Technology",
+      "matched_id": 1
+    },
+    {
+      "timestamp": "2026-07-19T15:38:40.845536",
+      "question": "what is the difference between machine learning and deep learning",
+      "success": true,
+      "confidence": 91.56,
+      "category": "Technology",
+      "matched_id": 2
+    },
+    {
+      "timestamp": "2026-07-19T15:39:07.865616",
+      "question": "how should i structure my study schedule for my coding",
+      "success": true,
+      "confidence": 100.0,
+      "category": "Education",
+      "matched_id": 20
+    },
+    {
+      "timestamp": "2026-07-19T15:39:38.502283",
+      "question": "what is the diff between __init__ and __new__ ??",
+      "success": true,
+      "confidence": 84.98,
+      "category": "Python",
+      "matched_id": 34
+    },
+    {
+      "timestamp": "2026-07-19T15:45:18.014172",
+      "question": "what is python",
+      "success": true,
+      "confidence": 70.71,
+      "category": "Python",
+      "matched_id": 39
+    },
+    {
+      "timestamp": "2026-07-19T15:45:29.946053",
+      "question": "what is cloud computing",
+      "success": true,
+      "confidence": 100.0,
+      "category": "Technology",
+      "matched_id": 1
+    },
+    {
+      "timestamp": "2026-07-19T15:51:01.815565",
+      "question": "what is python",
+      "success": true,
+      "confidence": 70.71,
+      "category": "Python",
+      "matched_id": 39
+    },
+    {
+      "timestamp": "2026-07-19T15:51:12.279771",
+      "question": "what is cloud computing",
+      "success": true,
+      "confidence": 100.0,
+      "category": "Technology",
+      "matched_id": 1
+    },
+    {
+      "timestamp": "2026-07-19T15:51:33.201792",
+      "question": "what is the diff between machine learning and deep learning",
+      "success": true,
+      "confidence": 88.09,
+      "category": "Technology",
+      "matched_id": 2
+    },
+    {
+      "timestamp": "2026-07-19T15:52:04.259581",
+      "question": "how should i structure my study schedule for coding ??",
+      "success": true,
+      "confidence": 100.0,
+      "category": "Education",
+      "matched_id": 20
+    },
+    {
+      "timestamp": "2026-07-19T15:52:29.311310",
+      "question": "what is the diff between __init__ and __new__",
+      "success": true,
+      "confidence": 84.98,
+      "category": "Python",
+      "matched_id": 34
+    },
+    {
+      "timestamp": "2026-07-19T15:55:29.641799",
+      "question": "what is python",
+      "success": true,
+      "confidence": 70.71,
+      "category": "Python",
+      "matched_id": 39
+    },
+    {
+      "timestamp": "2026-07-19T15:55:39.975087",
+      "question": "what is python ?",
+      "success": true,
+      "confidence": 70.71,
+      "category": "Python",
+      "matched_id": 39
+    },
+    {
+      "timestamp": "2026-07-19T15:56:31.583465",
+      "question": "what is diff between machine learning and deep learning",
+      "success": true,
+      "confidence": 88.09,
+      "category": "Technology",
+      "matched_id": 2
+    },
+    {
+      "timestamp": "2026-07-19T15:57:00.263763",
+      "question": "How should I structure my study schedule for coding?",
+      "success": true,
+      "confidence": 100.0,
+      "category": "Education",
+      "matched_id": 20
+    },
+    {
+      "timestamp": "2026-07-19T15:57:11.705818",
+      "question": "What is the difference between __init__ and __new__ in Python",
+      "success": true,
+      "confidence": 100.0,
+      "category": "Python",
+      "matched_id": 34
+    },
+    {
+      "timestamp": "2026-07-19T15:57:23.521363",
+      "question": "What is the purpose of CSS Grid and Flexbox",
+      "success": true,
+      "confidence": 100.0,
+      "category": "Web Development",
+      "matched_id": 47
+    },
+    {
+      "timestamp": "2026-07-19T15:57:43.696586",
+      "question": "What is Python ?",
+      "success": true,
+      "confidence": 70.71,
+      "category": "Python",
+      "matched_id": 39
+    },
+    {
+      "timestamp": "2026-07-19T16:01:39.497834",
+      "question": "How does memory management work in Python",
+      "success": true,
+      "confidence": 100.0,
+      "category": "Python",
+      "matched_id": 36
+    },
+    {
+      "timestamp": "2026-07-19T16:02:00.203269",
+      "question": "What is Python and why is it so popular",
+      "success": true,
+      "confidence": 100.0,
+      "category": "Python",
+      "matched_id": 31
+    },
+    {
+      "timestamp": "2026-07-19T16:16:05.295446",
+      "question": "what is python",
+      "success": true,
+      "confidence": 70.71,
+      "category": "Python",
+      "matched_id": 39
+    },
+    {
+      "timestamp": "2026-07-19T16:16:26.986567",
+      "question": "what is python and why it is so popular",
+      "success": true,
+      "confidence": 100.0,
+      "category": "Python",
+      "matched_id": 31
+    },
+    {
+      "timestamp": "2026-07-19T16:17:56.124166",
+      "question": "what is python and why it is so popular",
+      "success": true,
+      "confidence": 100.0,
+      "category": "Python",
+      "matched_id": 31
+    },
+    {
+      "timestamp": "2026-07-19T16:18:05.086483",
+      "question": "what is cloud computing",
+      "success": true,
+      "confidence": 100.0,
+      "category": "Technology",
+      "matched_id": 1
+    },
+    {
+      "timestamp": "2026-07-19T16:18:30.618835",
+      "question": "what is the diff between machine learning and deep learning",
+      "success": true,
+      "confidence": 88.09,
+      "category": "Technology",
+      "matched_id": 2
+    },
+    {
+      "timestamp": "2026-07-19T16:19:00.869253",
+      "question": "how should i structure my study schedule for coding ?",
+      "success": true,
+      "confidence": 100.0,
+      "category": "Education",
+      "matched_id": 20
+    },
+    {
+      "timestamp": "2026-07-19T16:19:25.108347",
+      "question": "what is diff between __ini__ and __new__",
+      "success": true,
+      "confidence": 60.09,
+      "category": "Python",
+      "matched_id": 34
+    },
+    {
+      "timestamp": "2026-07-19T16:25:21.132022",
+      "question": "what is python and why it is so popular",
+      "success": true,
+      "confidence": 100.0,
+      "category": "Python",
+      "matched_id": 31
+    },
+    {
+      "timestamp": "2026-07-19T16:25:41.739679",
+      "question": "what  is difference between machine learning and deep learning",
+      "success": true,
+      "confidence": 91.56,
+      "category": "Technology",
+      "matched_id": 2
+    },
+    {
+      "timestamp": "2026-07-19T16:25:57.325955",
+      "question": "what is cloud computing",
+      "success": true,
+      "confidence": 100.0,
+      "category": "Technology",
+      "matched_id": 1
+    },
+    {
+      "timestamp": "2026-07-19T16:26:22.440867",
+      "question": "how should i structure my study schedule for my project",
+      "success": true,
+      "confidence": 75.63,
+      "category": "Education",
+      "matched_id": 20
+    },
+    {
+      "timestamp": "2026-07-19T16:26:50.278026",
+      "question": "what is the difference between __init__ and __new__ in python ??",
+      "success": true,
+      "confidence": 100.0,
+      "category": "Python",
+      "matched_id": 34
+    },
+    {
+      "timestamp": "2026-07-19T16:27:11.158732",
+      "question": "how does memory management work in python",
+      "success": true,
+      "confidence": 100.0,
+      "category": "Python",
+      "matched_id": 36
+    }
+  ]
+}
